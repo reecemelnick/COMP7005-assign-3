@@ -5,4 +5,4 @@ edition = "2024"
 
 [dependencies]
 encryption = { path = "../encryption" }
-ctrlc = "3.4"
+mio = { version = "1", features = ["net", "os-poll"] }
