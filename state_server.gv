@@ -1,0 +1,38 @@
+digraph finite_state_machine {
+
+    node [shape = circle];   
+    rankdir=LR;				
+
+    S0 [label="START"];
+    S1 [label="PARSE_ARGS"];
+    S2 [label="HANDLE_ARGS"];
+    S3 [label="LISTEN_FOR_CONNECTIONS"];
+    S4 [label="PARSE_CLIENT_INPUT"];
+    S5 [label="ENCRYPT_MESSAGE"];
+    S6 [label="SENDING_ENCRYPTED"];
+    S7 [label="ERROR"];
+    S8 [label="EXIT"];
+    S9 [label="POLL"];
+    S10 [label="ADD_CONECTION"];
+
+    S0 -> S1 [label="Start"];
+    S1 -> S2 [label="handle_arguments"];
+    S2 -> S3 [label="listen_for_connections"];
+    S3 -> S9 [label="poll_for_reading"];
+    S9 -> S10 [label="new_client"];
+    S10 -> S9 [label="poll_for_reading"];
+    S9 -> S4 [label="handle_client"];
+    S4 -> S5 [label="ceaser_cipher"];
+    S5 -> S6 [label="send_encrypted"];
+    S6 -> S9 [label="poll_for_reading"];
+
+    S1 -> S7 [label="Error"];
+    S2 -> S7 [label="Error"];
+    S3 -> S7 [label="Error"];
+    S4 -> S7 [label="Error"];
+    S5 -> S7 [label="Error"];
+    S6 -> S7 [label="Error"];
+
+    S7 -> S8 [label="Error"];
+  
+}

@@ -1,0 +1,32 @@
+digraph finite_state_machine {
+
+    node [shape = circle];   
+    rankdir=LR;				
+
+    S0 [label="START"];
+    S1 [label="PARSE_ARGS"];
+    S2 [label="HANDLE_ARGS"];
+    S3 [label="CONNECT_TO_SERVER"];
+    S4 [label="SENDING_MESSAGE"];
+    S5 [label="READ_ENCRYPTED"];
+    S6 [label="DECRYPT"];
+    S7 [label="ERROR"];
+    S8 [label="EXIT"];
+
+    S0 -> S1 [label="Start"];
+    S1 -> S2 [label="handle_arguments"];
+    S2 -> S3 [label="connect_to_server"];
+    S3 -> S4 [label="send_message"];
+    S4 -> S5 [label="read_encrypted_message"];
+    S5 -> S6 [label="ceasar_cypher"];
+   
+    S1 -> S7 [label="Error"];
+    S2 -> S7 [label="Error"];
+    S3 -> S7 [label="Error"];
+    S4 -> S7 [label="Error"];
+    S5 -> S7 [label="Error"];
+    S6 -> S7 [label="Error"];
+    S6 -> S8 [label="Done"];
+    S7 -> S8 [label="Error"];
+  
+}

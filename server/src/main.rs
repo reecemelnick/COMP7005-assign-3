@@ -65,7 +65,7 @@ fn listen_for_connections() -> std::io::Result<()> {
                 // An event on a client socket indicates that it is ready for I/O.
                 token => {
                     if event.is_readable() {
-                        handle_client(&token, &poll, &mut connections);
+                        let _res = handle_client(&token, &poll, &mut connections);
                     }
                 }
             }
@@ -77,7 +77,7 @@ fn handle_client(token: &Token, poll: &Poll, connections: &mut HashMap<Token, Tc
     let mut buffer = [0; 1024];
     let mut received_data = Vec::new();
 
-    let mut stream = connections
+    let stream = connections
         .get_mut(&token)
         .ok_or_else(|| io::Error::new(io::ErrorKind::Other, "Connection not found"))?;
 
@@ -92,7 +92,6 @@ fn handle_client(token: &Token, poll: &Poll, connections: &mut HashMap<Token, Tc
             received_data.extend_from_slice(&buffer[..n]);
             if !received_data.is_empty() {
                 let string_result = String::from_utf8(received_data).expect("Invalid UTF-8 sequence");
-                println!("Received Data: {}", string_result);
                 let request_parts:Vec<&str> = string_result.split("~").collect();
                 let encrypted_message:String = encryption::vingenere(&request_parts[1], &request_parts[0]);
                 println!("{} ", encrypted_message);
@@ -109,7 +108,7 @@ fn handle_client(token: &Token, poll: &Poll, connections: &mut HashMap<Token, Tc
             // Not ready to read
         }
         Err(_e) => {
-            // error - remove from poll list
+            // error. remove from poll list
             poll.registry().deregister(stream)?;
             connections.remove(&token);
         }
