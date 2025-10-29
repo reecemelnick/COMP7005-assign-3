@@ -7,9 +7,23 @@ use std::env;
 
 use encryption;
 
+// fn random_delay() {
+//     let mut rng = rand::thread_rng();
+//     let min_seconds = 1;
+//     let max_seconds = 5;
+//     let random_seconds: u64 = rng.gen_range(min_seconds..=max_seconds);
+//     let random_delay = time::Duration::from_secs(random_seconds);
+//     thread::sleep(random_delay);
+// }
+
 fn listen_for_connections() -> std::io::Result<()> {
     let args = handle_arguments();
-    let ip_plus_port = format!("{}:{}", args[1], args[2]);
+    let ip_plus_port: String;
+    if args[1].contains('.') {
+        ip_plus_port = format!("{}:{}", args[1], args[2]);
+    } else {
+        ip_plus_port = format!("[{}]:{}", args[1], args[2]);
+    }
     // A token for our server listener.
     const SERVER_TOKEN: Token = Token(0);
 
@@ -45,6 +59,7 @@ fn listen_for_connections() -> std::io::Result<()> {
                                 println!("Current connections: {}", connections.len() + 1);
                                 poll.registry().register(&mut stream, token, Interest::READABLE)?;
                                 connections.insert(token, stream);
+                                // random_delay();
                             }
                             Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {
                                 break;
